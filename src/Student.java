@@ -26,4 +26,7 @@ public class Student {
     public void addLoyaltyPoints(int points) {
         this.loyaltyPoints = this.loyaltyPoints + points;
     }
+    public String getGroupName() {
+        return groupName;
+    }
 }

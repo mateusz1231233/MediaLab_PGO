@@ -106,4 +106,38 @@ public class ReservationService {
     public ArrayList<Reservation> getReservations() {
         return reservations;
     }
+
+    public void printReport() {
+        System.out.println("--- RAPORT ---");
+        System.out.println("Aktywne rezerwacje:");
+        for (int i = 0; i < reservations.size(); i++) {
+            if (reservations.get(i).getStatus() == ReservationStatus.ACTIVE) {
+                System.out.println(reservations.get(i).getDisplayText());
+            }
+        }
+
+        System.out.println("\nZakonczone rezerwacje:");
+        double dochod = 0.0;
+        for (int i = 0; i < reservations.size(); i++) {
+            if (reservations.get(i).getStatus() == ReservationStatus.RETURNED) {
+                System.out.println(reservations.get(i).getDisplayText());
+                dochod = dochod + reservations.get(i).calculateTotalCost(discountPolicy);
+            }
+        }
+        System.out.println("Laczny przychod: " + dochod + " PLN");
+
+        if (studenci.size() > 0) {
+            Student najlepszy = studenci.get(0);
+            for (int i = 1; i < studenci.size(); i++) {
+                if (studenci.get(i).getLoyaltyPoints() > najlepszy.getLoyaltyPoints()) {
+                    najlepszy = studenci.get(i);
+                }
+            }
+            System.out.println("Student z najwieksza liczba punktow: " + najlepszy.getFullName() + " (" + najlepszy.getLoyaltyPoints() + " pkt)");
+        }
+    }
+
+    public ArrayList<Student> getStudenci() {
+        return studenci;
+    }
 }
